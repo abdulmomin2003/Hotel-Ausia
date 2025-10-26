@@ -1,0 +1,73 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function belongsToHotel(hotelId) {
+      return isAuthenticated() && 
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.hotelId == hotelId;
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if isAuthenticated() && isOwner(userId);
+      allow write: if isAuthenticated() && isOwner(userId);
+    }
+
+    // Hotels
+    match /hotels/{hotelId} {
+      allow read: if belongsToHotel(hotelId);
+      allow write: if belongsToHotel(hotelId);
+      
+      // Rooms
+      match /rooms/{roomId} {
+        allow read: if belongsToHotel(hotelId);
+        allow write: if belongsToHotel(hotelId);
+      }
+      
+      // Daily Room Sales
+      match /dailyRoomSales/{year}/{month}/{day}/{roomNumber} {
+        allow read: if belongsToHotel(hotelId);
+        allow write: if belongsToHotel(hotelId);
+      }
+      
+      // Daily Financials
+      match /dailyFinancials/{year}/{month}/{day} {
+        allow read: if belongsToHotel(hotelId);
+        allow write: if belongsToHotel(hotelId);
+      }
+      
+      // Guests
+      match /guests/{guestId} {
+        allow read: if belongsToHotel(hotelId);
+        allow write: if belongsToHotel(hotelId);
+      }
+      
+      // Monthly Data
+      match /monthlyData/{year}/{month} {
+        allow read: if belongsToHotel(hotelId);
+        allow write: if belongsToHotel(hotelId);
+      }
+      
+      // Police Credentials (encrypted)
+      match /policeCredentials/{docId} {
+        allow read: if belongsToHotel(hotelId);
+        allow write: if belongsToHotel(hotelId);
+      }
+      
+      // Settings
+      match /settings/{docId} {
+        allow read: if belongsToHotel(hotelId);
+        allow write: if belongsToHotel(hotelId);
+      }
+    }
+  }
+}
