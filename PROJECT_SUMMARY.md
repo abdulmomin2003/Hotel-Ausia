@@ -383,3 +383,4 @@ The system successfully:
 ---
 
 Built with ❤️ using Next.js, React, TypeScript, Tailwind CSS, and Firebase.
+

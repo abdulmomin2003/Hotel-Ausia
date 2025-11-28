@@ -415,3 +415,4 @@ npm run dev
 ---
 
 **Congratulations!** Your Hotel Ausia Management System is now set up and ready to use. 🎉
+

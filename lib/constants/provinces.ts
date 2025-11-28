@@ -45,3 +45,4 @@ export const DISTRICTS_BY_PROVINCE: Record<Province, string[]> = {
   ],
   Sindh: ["Karachi", "Hyderabad", "Sukkur", "Larkana", "Mirpur Khas"],
 };
+
